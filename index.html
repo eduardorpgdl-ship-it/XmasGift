@@ -6,7 +6,7 @@
   <title>Feliz Navidad Luciano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -14,16 +14,33 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       min-height: 100vh;
       font-family: 'Quicksand', sans-serif;
-      background: radial-gradient(circle at top, #5c0f1b 0%, #2a060d 55%, #120207 100%);
+      background: radial-gradient(circle at 50% 0%, #6b0f1e 0%, #32060f 50%, #140207 100%);
       color: #fff8eb;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Nieve */
+    /* Luces cálidas bokeh de fondo */
+    .bokeh-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 210, 102, 0.14) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(255, 90, 95, 0.14) 0%, transparent 28%),
+        radial-gradient(circle at 25% 80%, rgba(255, 224, 130, 0.12) 0%, transparent 26%),
+        radial-gradient(circle at 80% 85%, rgba(255, 190, 80, 0.12) 0%, transparent 25%);
+    }
+
+    /* Nieve cayendo */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -33,17 +50,17 @@
       z-index: 1;
     }
 
-    /* ==================== PORTADA ==================== */
+    /* ==================== PORTADA CON MARCO DORADO ==================== */
     #cover-screen {
       position: fixed;
       inset: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, rgba(110, 16, 30, 0.92), rgba(22, 4, 10, 0.97));
+      padding: 22px;
+      background: radial-gradient(circle at center, rgba(115, 16, 32, 0.94), rgba(20, 3, 9, 0.98));
       transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
@@ -53,38 +70,45 @@
       pointer-events: none;
     }
 
-    .cover-card {
+    .cover-frame-outer {
       cursor: pointer;
+      padding: 12px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #c99416 0%, #fff1a8 25%, #b37c0a 50%, #ffe985 75%, #8f5f05 100%);
+      box-shadow:
+        0 0 40px rgba(255, 215, 102, 0.4),
+        0 20px 55px rgba(0, 0, 0, 0.75);
+      max-width: 350px;
+      width: 100%;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .cover-frame-outer:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow:
+        0 0 55px rgba(255, 215, 102, 0.65),
+        0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .cover-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      padding: 18px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(255, 215, 102, 0.2), rgba(140, 15, 32, 0.45));
-      border: 3px solid #f5cf6b;
-      box-shadow:
-        0 0 35px rgba(245, 207, 107, 0.35),
-        0 18px 45px rgba(0, 0, 0, 0.65);
-      max-width: 340px;
-      width: 100%;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .cover-card:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow:
-        0 0 45px rgba(245, 207, 107, 0.55),
-        0 22px 50px rgba(0, 0, 0, 0.75);
+      gap: 16px;
+      padding: 16px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #6e0d1d 0%, #3b0610 100%);
+      border: 2px solid rgba(255, 232, 163, 0.65);
     }
 
     .cover-photo-wrap {
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 18px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 2px solid rgba(255, 232, 163, 0.85);
-      background: #3a0912;
+      border: 2.5px solid #f5cf6b;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+      background: #2b060d;
       position: relative;
     }
 
@@ -97,24 +121,24 @@
 
     .cover-cta {
       font-family: 'Mountains of Christmas', cursive;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       color: #ffe394;
       text-align: center;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
       animation: pulseGlow 2s infinite ease-in-out;
     }
 
     .cover-sub {
       font-size: 0.95rem;
       color: #ffdede;
-      opacity: 0.9;
       margin-top: -10px;
+      text-align: center;
     }
 
     @keyframes pulseGlow {
       0%, 100% {
         transform: scale(1);
-        text-shadow: 0 0 10px rgba(255, 227, 148, 0.5);
+        text-shadow: 0 0 10px rgba(255, 227, 148, 0.45);
       }
       50% {
         transform: scale(1.05);
@@ -122,12 +146,12 @@
       }
     }
 
-    /* ==================== CONTROLES ==================== */
+    /* ==================== CONTROLES SUPERIORES ==================== */
     .top-controls {
       position: fixed;
       top: 14px;
       right: 14px;
-      z-index: 20;
+      z-index: 30;
       display: none;
       gap: 10px;
     }
@@ -137,22 +161,23 @@
     }
 
     .ctrl-btn {
-      background: rgba(35, 6, 14, 0.75);
+      background: rgba(38, 6, 14, 0.82);
       color: #ffe394;
-      border: 1.5px solid rgba(245, 207, 107, 0.75);
+      border: 1.5px solid rgba(245, 207, 107, 0.8);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 8px 15px;
       font-family: 'Quicksand', sans-serif;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .ctrl-btn:hover {
-      background: rgba(155, 20, 40, 0.9);
-      transform: scale(1.04);
+      background: rgba(155, 20, 40, 0.95);
+      transform: scale(1.05);
     }
 
     /* ==================== CONTENIDO PRINCIPAL ==================== */
@@ -161,28 +186,34 @@
       z-index: 2;
       max-width: 760px;
       margin: 0 auto;
-      padding: 64px 20px 70px;
+      padding: 72px 20px 100px;
       display: none;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 28px;
+      gap: 34px;
     }
 
     #card-content.visible {
       display: flex;
     }
 
-    /* ==================== BUSTO DE SANTA ==================== */
-    .santa-wrapper {
-      width: 210px;
-      height: 210px;
+    /* ==================== BUSTO DE SANTA ANIMADO ==================== */
+    .santa-medallion {
+      padding: 8px;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 35%, #2b6cb0 0%, #153559 75%, #0d2038 100%);
-      border: 4px solid #f5cf6b;
+      background: linear-gradient(135deg, #d4a017, #fff1a8, #b8860b, #ffe985);
       box-shadow:
-        0 0 30px rgba(245, 207, 107, 0.35),
-        0 12px 30px rgba(0, 0, 0, 0.55);
+        0 0 36px rgba(255, 215, 102, 0.42),
+        0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .santa-wrapper {
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #2b6cb0 0%, #153559 75%, #0c1d33 100%);
+      border: 3px solid #6b0f1e;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -191,8 +222,8 @@
     }
 
     .santa-svg {
-      width: 195px;
-      height: 195px;
+      width: 200px;
+      height: 200px;
       transform-origin: center bottom;
     }
 
@@ -216,34 +247,64 @@
 
     .santa-svg.talking .santa-mouth-open {
       opacity: 1;
-      animation: mouthTalk 0.28s infinite alternate ease-in-out;
+      animation: mouthTalk 0.26s infinite alternate ease-in-out;
     }
 
     .santa-svg.talking .santa-mustache {
-      animation: mustacheMove 0.28s infinite alternate ease-in-out;
+      animation: mustacheMove 0.26s infinite alternate ease-in-out;
       transform-origin: 100px 115px;
+    }
+
+    .santa-svg.talking .santa-beard {
+      animation: beardMove 0.26s infinite alternate ease-in-out;
+      transform-origin: 100px 120px;
     }
 
     @keyframes santaBob {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-3px) rotate(1.2deg); }
+      50% { transform: translateY(-3px) rotate(1.4deg); }
     }
 
     @keyframes mouthTalk {
-      0% { transform: scaleY(0.35) scaleX(0.95); }
-      100% { transform: scaleY(1.25) scaleX(1.05); }
+      0% { transform: scaleY(0.32) scaleX(0.95); }
+      100% { transform: scaleY(1.25) scaleX(1.06); }
     }
 
     @keyframes mustacheMove {
       0% { transform: translateY(0); }
-      100% { transform: translateY(-2px); }
+      100% { transform: translateY(-2.2px); }
     }
 
-    /* ==================== FRASES Y LETRAS ==================== */
+    @keyframes beardMove {
+      0% { transform: scaleY(1); }
+      100% { transform: scaleY(1.03); }
+    }
+
+    /* ==================== MARCOS PARA LAS FRASES ==================== */
+    .phrase-card {
+      width: 100%;
+      padding: 24px 26px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(84, 10, 24, 0.72), rgba(34, 4, 12, 0.82));
+      border: 2px solid rgba(245, 207, 107, 0.55);
+      box-shadow:
+        0 0 25px rgba(245, 207, 107, 0.16),
+        0 12px 32px rgba(0, 0, 0, 0.5),
+        inset 0 0 18px rgba(255, 215, 102, 0.08);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .phrase-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .phrase-box {
       width: 100%;
-      line-height: 1.55;
-      padding: 6px 10px;
+      line-height: 1.6;
     }
 
     .word {
@@ -257,12 +318,12 @@
       opacity: 0;
     }
 
-    /* Frase 1: letras rebotando desde distintos puntos */
+    /* Frase 1: letras rebotando desde diferentes lugares */
     #phrase-1 {
       font-size: clamp(1.2rem, 3.6vw, 1.65rem);
       font-weight: 700;
       color: #fff6e0;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
 
     .letter-bounce {
@@ -288,113 +349,139 @@
       }
     }
 
-    /* ==================== MARCO NAVIDEÑO DEL REGALO ==================== */
+    /* ==================== MARCO NAVIDEÑO ORNAMENTADO DEL REGALO ==================== */
     .gift-section {
       width: 100%;
-      max-width: 380px;
-      margin: 6px auto;
+      max-width: 400px;
+      margin: 10px auto;
+      position: relative;
       opacity: 0;
-      transform: scale(0.75);
+      transform: scale(0.72) translateY(24px);
       transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1.2, 0.36, 1);
     }
 
     .gift-section.visible {
       opacity: 1;
-      transform: scale(1);
+      transform: scale(1) translateY(0);
     }
 
     .gift-frame {
       position: relative;
-      padding: 16px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #d4a017 0%, #fff0a8 25%, #b8860b 50%, #ffea8a 75%, #9e6f08 100%);
+      padding: 18px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #c99416 0%, #fff3b0 22%, #a87208 48%, #ffea8a 75%, #8f5f05 100%);
       box-shadow:
-        0 0 32px rgba(255, 215, 102, 0.45),
-        0 18px 40px rgba(0, 0, 0, 0.7);
+        0 0 40px rgba(255, 215, 102, 0.5),
+        0 20px 48px rgba(0, 0, 0, 0.75);
     }
 
     .gift-velvet {
-      padding: 10px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #8b0018, #58000e);
-      border: 2px solid rgba(255, 227, 148, 0.65);
+      padding: 12px;
+      border-radius: 17px;
+      background: radial-gradient(circle at center, #9e001c 0%, #58000e 100%);
+      border: 2.5px solid rgba(255, 232, 163, 0.75);
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.65);
       position: relative;
     }
 
     .gift-photo-container {
-      border-radius: 10px;
+      border-radius: 11px;
       overflow: hidden;
       background: #230309;
-      border: 2px solid #f5cf6b;
+      border: 2.5px solid #f5cf6b;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
     }
 
     .gift-photo-container img {
       width: 100%;
       height: auto;
-      max-height: 380px;
+      max-height: 400px;
       object-fit: cover;
       display: block;
     }
 
-    /* Moño superior */
+    /* Moño rojo satinado superior */
     .gift-bow {
       position: absolute;
-      top: -26px;
+      top: -30px;
       left: 50%;
       transform: translateX(-50%);
-      width: 90px;
-      height: 54px;
-      z-index: 4;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+      width: 102px;
+      height: 60px;
+      z-index: 6;
+      filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.6));
     }
 
-    /* Acebo en esquinas */
+    /* Hojas de acebo con bayas en esquinas */
     .holly {
       position: absolute;
-      width: 42px;
-      height: 42px;
-      z-index: 4;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+      width: 46px;
+      height: 46px;
+      z-index: 6;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
     }
 
-    .holly.tl { top: -12px; left: -12px; }
-    .holly.tr { top: -12px; right: -12px; transform: scaleX(-1); }
-    .holly.bl { bottom: -12px; left: -12px; transform: scaleY(-1); }
-    .holly.br { bottom: -12px; right: -12px; transform: scale(-1); }
+    .holly.tl { top: -14px; left: -14px; }
+    .holly.tr { top: -14px; right: -14px; transform: scaleX(-1); }
+    .holly.bl { bottom: -14px; left: -14px; transform: scaleY(-1); }
+    .holly.br { bottom: -14px; right: -14px; transform: scale(-1); }
 
     /* Lucecitas parpadeantes en el marco */
     .frame-light {
       position: absolute;
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      z-index: 5;
-      animation: twinkleLight 1.4s infinite alternate ease-in-out;
+      z-index: 7;
+      animation: twinkleLight 1.3s infinite alternate ease-in-out;
     }
 
     @keyframes twinkleLight {
-      0% { opacity: 0.35; transform: scale(0.8); }
-      100% { opacity: 1; transform: scale(1.25); }
+      0% { opacity: 0.3; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1.3); }
     }
 
-    /* ==================== FRASE 2 Y FRASE 3 (GIRO 360°) ==================== */
+    /* Destellos dorados mágicos al aparecer el regalo */
+    .sparkle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, #fffbe0 0%, #ffd700 50%, transparent 75%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10;
+      animation: sparkleBurst 1.15s ease-out forwards;
+    }
+
+    @keyframes sparkleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--sx), var(--sy)) scale(1.5);
+      }
+    }
+
+    /* ==================== FRASE 2 Y FIRMA FINAL (GIRO 360°) ==================== */
     #phrase-2 {
-      font-size: clamp(1.08rem, 3.1vw, 1.4rem);
-      font-weight: 500;
+      font-size: clamp(1.1rem, 3.2vw, 1.42rem);
+      font-weight: 600;
       color: #ffecec;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
     #phrase-3 {
+      margin-top: 20px;
       font-size: clamp(1.45rem, 4.4vw, 1.95rem);
       font-weight: 700;
       color: #ffd966;
       text-align: center;
-      margin-top: -6px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-shadow:
-        0 0 14px rgba(255, 217, 102, 0.65),
-        0 3px 10px rgba(0, 0, 0, 0.8);
+        0 0 16px rgba(255, 217, 102, 0.7),
+        0 3px 10px rgba(0, 0, 0, 0.85);
     }
 
     .letter-spin {
@@ -419,20 +506,22 @@
 </head>
 <body>
 
-  <!-- Nieve -->
+  <div class="bokeh-bg"></div>
   <canvas id="snow-canvas"></canvas>
 
   <!-- Música -->
   <audio id="bg-music" src="musica.mp3" loop preload="auto"></audio>
 
-  <!-- Portada inicial con foto de Lisa -->
+  <!-- Portada inicial con marco dorado y foto de Lisa -->
   <div id="cover-screen">
-    <div class="cover-card" id="open-card-btn" role="button" tabindex="0" aria-label="Abrir tarjeta navideña">
-      <div class="cover-photo-wrap">
-        <img src="lisa.jpeg" alt="Lisa con traje de Santa" />
+    <div class="cover-frame-outer" id="open-card-btn" role="button" tabindex="0" aria-label="Abrir tarjeta navideña">
+      <div class="cover-card">
+        <div class="cover-photo-wrap">
+          <img src="lisa.jpeg" alt="Lisa con traje de Santa" />
+        </div>
+        <div class="cover-cta">✨ Toca para abrir tu tarjeta ✨</div>
+        <div class="cover-sub">🎄 Un mensaje especial para Luciano 🎄</div>
       </div>
-      <div class="cover-cta">✨ Toca para abrir tu tarjeta ✨</div>
-      <div class="cover-sub">🎄 Un mensaje especial para Luciano 🎄</div>
     </div>
   </div>
 
@@ -445,71 +534,75 @@
   <!-- Interior de la tarjeta -->
   <main id="card-content">
     <!-- Busto de Santa animado -->
-    <div class="santa-wrapper">
-      <svg class="santa-svg" id="santa-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Santa Claus feliz hablando">
-        <!-- Traje / hombros -->
-        <path d="M25 200 C30 152, 62 142, 100 142 C138 142, 170 152, 175 200 Z" fill="#c81d25" />
-        <rect x="92" y="148" width="16" height="52" fill="#ffffff" rx="4" />
-        <circle cx="100" cy="172" r="4" fill="#222" />
-        <circle cx="100" cy="190" r="4" fill="#222" />
+    <div class="santa-medallion" id="santa-section">
+      <div class="santa-wrapper">
+        <svg class="santa-svg" id="santa-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Santa Claus feliz hablando">
+          <!-- Traje / hombros -->
+          <path d="M25 200 C30 152, 62 142, 100 142 C138 142, 170 152, 175 200 Z" fill="#c81d25" />
+          <rect x="92" y="148" width="16" height="52" fill="#ffffff" rx="4" />
+          <circle cx="100" cy="172" r="4" fill="#222" />
+          <circle cx="100" cy="190" r="4" fill="#222" />
 
-        <!-- Barba -->
-        <path d="M46 105 C42 150, 68 176, 100 176 C132 176, 158 150, 154 105 C140 116, 60 116, 46 105 Z" fill="#ffffff" />
+          <!-- Barba -->
+          <path class="santa-beard" d="M46 105 C42 150, 68 176, 100 176 C132 176, 158 150, 154 105 C140 116, 60 116, 46 105 Z" fill="#ffffff" />
 
-        <!-- Orejas -->
-        <circle cx="52" cy="96" r="10" fill="#f7c59f" />
-        <circle cx="148" cy="96" r="10" fill="#f7c59f" />
+          <!-- Orejas -->
+          <circle cx="52" cy="96" r="10" fill="#f7c59f" />
+          <circle cx="148" cy="96" r="10" fill="#f7c59f" />
 
-        <!-- Cara -->
-        <ellipse cx="100" cy="96" rx="46" ry="44" fill="#fbd2b4" />
+          <!-- Cara -->
+          <ellipse cx="100" cy="96" rx="46" ry="44" fill="#fbd2b4" />
 
-        <!-- Mejillas sonrojadas -->
-        <ellipse cx="70" cy="103" rx="9" ry="5.5" fill="#f28482" opacity="0.55" />
-        <ellipse cx="130" cy="103" rx="9" ry="5.5" fill="#f28482" opacity="0.55" />
+          <!-- Mejillas sonrojadas -->
+          <ellipse cx="70" cy="103" rx="9" ry="5.5" fill="#f28482" opacity="0.55" />
+          <ellipse cx="130" cy="103" rx="9" ry="5.5" fill="#f28482" opacity="0.55" />
 
-        <!-- Cejas -->
-        <path d="M68 78 Q78 72 88 77" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" />
-        <path d="M112 77 Q122 72 132 78" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" />
+          <!-- Cejas -->
+          <path d="M68 78 Q78 72 88 77" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" />
+          <path d="M112 77 Q122 72 132 78" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" />
 
-        <!-- Ojos felices -->
-        <circle cx="79" cy="90" r="5" fill="#1f1f1f" />
-        <circle cx="77.5" cy="88.5" r="1.6" fill="#ffffff" />
-        <circle cx="121" cy="90" r="5" fill="#1f1f1f" />
-        <circle cx="119.5" cy="88.5" r="1.6" fill="#ffffff" />
+          <!-- Ojos felices -->
+          <circle cx="79" cy="90" r="5" fill="#1f1f1f" />
+          <circle cx="77.5" cy="88.5" r="1.6" fill="#ffffff" />
+          <circle cx="121" cy="90" r="5" fill="#1f1f1f" />
+          <circle cx="119.5" cy="88.5" r="1.6" fill="#ffffff" />
 
-        <!-- Nariz -->
-        <ellipse cx="100" cy="101" rx="8.5" ry="6.5" fill="#e57373" />
-        <ellipse cx="97.5" cy="99" rx="2.5" ry="1.5" fill="#ffcdd2" opacity="0.7" />
+          <!-- Nariz -->
+          <ellipse cx="100" cy="101" rx="8.5" ry="6.5" fill="#e57373" />
+          <ellipse cx="97.5" cy="99" rx="2.5" ry="1.5" fill="#ffcdd2" opacity="0.7" />
 
-        <!-- Boca sonriendo (en reposo) -->
-        <path class="santa-mouth-smile" d="M87 121 Q100 133 113 121" stroke="#8d1b24" stroke-width="4" stroke-linecap="round" fill="none" />
+          <!-- Boca sonriendo -->
+          <path class="santa-mouth-smile" d="M87 121 Q100 133 113 121" stroke="#8d1b24" stroke-width="4" stroke-linecap="round" fill="none" />
 
-        <!-- Boca hablando (animada) -->
-        <g class="santa-mouth-open">
-          <ellipse cx="100" cy="124" rx="11" ry="8.5" fill="#7a111a" />
-          <ellipse cx="100" cy="129" rx="6.5" ry="3.2" fill="#ef6f7b" />
-        </g>
+          <!-- Boca hablando -->
+          <g class="santa-mouth-open">
+            <ellipse cx="100" cy="124" rx="11" ry="8.5" fill="#7a111a" />
+            <ellipse cx="100" cy="129" rx="6.5" ry="3.2" fill="#ef6f7b" />
+          </g>
 
-        <!-- Bigote -->
-        <g class="santa-mustache">
-          <path d="M100 112 C90 104, 68 106, 62 117 C74 123, 92 120, 100 115 Z" fill="#ffffff" stroke="#ececec" stroke-width="1" />
-          <path d="M100 112 C110 104, 132 106, 138 117 C126 123, 108 120, 100 115 Z" fill="#ffffff" stroke="#ececec" stroke-width="1" />
-        </g>
+          <!-- Bigote -->
+          <g class="santa-mustache">
+            <path d="M100 112 C90 104, 68 106, 62 117 C74 123, 92 120, 100 115 Z" fill="#ffffff" stroke="#ececec" stroke-width="1" />
+            <path d="M100 112 C110 104, 132 106, 138 117 C126 123, 108 120, 100 115 Z" fill="#ffffff" stroke="#ececec" stroke-width="1" />
+          </g>
 
-        <!-- Gorro de Santa -->
-        <path d="M46 72 C55 24, 128 16, 162 56 C148 52, 136 56, 132 68 Z" fill="#c81d25" />
-        <circle cx="164" cy="58" r="11" fill="#ffffff" />
-        <rect x="44" y="61" width="112" height="19" rx="9.5" fill="#ffffff" />
-      </svg>
+          <!-- Gorro de Santa -->
+          <path d="M46 72 C55 24, 128 16, 162 56 C148 52, 136 56, 132 68 Z" fill="#c81d25" />
+          <circle cx="164" cy="58" r="11" fill="#ffffff" />
+          <rect x="44" y="61" width="112" height="19" rx="9.5" fill="#ffffff" />
+        </svg>
+      </div>
     </div>
 
-    <!-- Frase 1 -->
-    <div id="phrase-1" class="phrase-box" aria-live="polite"></div>
+    <!-- Tarjeta Frase 1 -->
+    <section class="phrase-card" id="phrase-1-card">
+      <div id="phrase-1" class="phrase-box" aria-live="polite"></div>
+    </section>
 
     <!-- Foto del regalo con marco navideño -->
     <section class="gift-section" id="gift-section">
       <div class="gift-frame" id="gift-frame">
-        <!-- Moño rojo superior -->
+        <!-- Moño rojo satinado -->
         <svg class="gift-bow" viewBox="0 0 120 72" xmlns="http://www.w3.org/2000/svg">
           <path d="M60 34 C38 8, 8 14, 14 36 C19 52, 42 46, 60 36 Z" fill="#d9162d" stroke="#ffd966" stroke-width="2" />
           <path d="M60 34 C82 8, 112 14, 106 36 C101 52, 78 46, 60 36 Z" fill="#d9162d" stroke="#ffd966" stroke-width="2" />
@@ -532,22 +625,22 @@
       </div>
     </section>
 
-    <!-- Frase 2 -->
-    <div id="phrase-2" class="phrase-box" aria-live="polite"></div>
-
-    <!-- Frase 3 (Firma con la misma animación 360°) -->
-    <div id="phrase-3" class="phrase-box" aria-live="polite"></div>
+    <!-- Tarjeta Frase 2 + Firma final -->
+    <section class="phrase-card" id="phrase-2-card">
+      <div id="phrase-2" class="phrase-box" aria-live="polite"></div>
+      <div id="phrase-3" class="phrase-box" aria-live="polite"></div>
+    </section>
   </main>
 
   <script>
     /* =========================================
-       CONFIGURACIÓN DE TEXTOS
+       CONFIGURACIÓN DE TEXTOS EXACTOS
        ========================================= */
     const PHRASE_1_TEXT = "Feliz Navidad Luciano, tu regalo te espera en casa de tu papá, aquí te dejo una probadita, seguro te gustará mucho.";
     const PHRASE_2_TEXT = "Te amo y deseo que disfrutes la compañía de tu familia que siempre estará para escucharte y apoyarte";
     const PHRASE_3_TEXT = "Atte: TU PAPÁ";
 
-    /* Referencias del DOM */
+    /* Referencias a elementos del DOM */
     const coverScreen = document.getElementById("cover-screen");
     const openCardBtn = document.getElementById("open-card-btn");
     const cardContent = document.getElementById("card-content");
@@ -556,9 +649,11 @@
     const replayBtn = document.getElementById("replay-btn");
     const bgMusic = document.getElementById("bg-music");
     const santaSvg = document.getElementById("santa-svg");
+    const phrase1Card = document.getElementById("phrase-1-card");
     const phrase1El = document.getElementById("phrase-1");
     const giftSection = document.getElementById("gift-section");
     const giftFrame = document.getElementById("gift-frame");
+    const phrase2Card = document.getElementById("phrase-2-card");
     const phrase2El = document.getElementById("phrase-2");
     const phrase3El = document.getElementById("phrase-3");
 
@@ -575,7 +670,29 @@
       return id;
     }
 
-    /* Construir letras sin cortar palabras */
+    /* Desplazamiento automático suave hacia el elemento activo */
+    function scrollToElement(el) {
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    /* Destellos dorados al revelar el regalo */
+    function spawnSparkles(container) {
+      for (let i = 0; i < 22; i++) {
+        const sp = document.createElement("span");
+        sp.className = "sparkle";
+        const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.3;
+        const dist = 90 + Math.random() * 110;
+        sp.style.left = "50%";
+        sp.style.top = "50%";
+        sp.style.setProperty("--sx", Math.round(Math.cos(angle) * dist) + "px");
+        sp.style.setProperty("--sy", Math.round(Math.sin(angle) * dist) + "px");
+        container.appendChild(sp);
+        schedule(() => sp.remove(), 1200);
+      }
+    }
+
+    /* Armar palabras y letras animadas */
     function buildAnimatedText(container, text, mode, stepDelay) {
       container.innerHTML = "";
       const words = text.split(" ");
@@ -616,38 +733,48 @@
       return charIndex * stepDelay;
     }
 
-    /* Secuencia completa de animaciones */
+    /* Secuencia completa con desplazamiento automático */
     function runCardSequence() {
       clearAllTimeouts();
 
       phrase1El.innerHTML = "";
       phrase2El.innerHTML = "";
       phrase3El.innerHTML = "";
+      phrase1Card.classList.remove("visible");
       giftSection.classList.remove("visible");
+      phrase2Card.classList.remove("visible");
       santaSvg.classList.add("talking");
 
-      // 1. Frase 1 (letras rebotando mientras Santa habla)
-      const p1Duration = buildAnimatedText(phrase1El, PHRASE_1_TEXT, "bounce", 45);
-      const p1End = p1Duration + 900;
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
-      // 2. Santa deja de hablar y aparece la foto del regalo
+      // 1. Frase 1 (Santa habla mientras las letras rebotan)
       schedule(() => {
-        santaSvg.classList.remove("talking");
-        giftSection.classList.add("visible");
-      }, p1End);
+        phrase1Card.classList.add("visible");
+        const p1Duration = buildAnimatedText(phrase1El, PHRASE_1_TEXT, "bounce", 45);
+        const p1End = p1Duration + 900;
 
-      // 3. Frase 2 (letras girando 360°)
-      const p2Start = p1End + 1100;
-      let p2End = p2Start;
-
-      schedule(() => {
-        const p2Duration = buildAnimatedText(phrase2El, PHRASE_2_TEXT, "spin", 40);
-
-        // 4. Frase 3 ("Atte: TU PAPÁ") al final con la misma animación 360°
+        // 2. Santa sonríe, aparece el regalo con destellos y baja suavemente
         schedule(() => {
-          buildAnimatedText(phrase3El, PHRASE_3_TEXT, "spin", 60);
-        }, p2Duration + 950);
-      }, p2Start);
+          santaSvg.classList.remove("talking");
+          giftSection.classList.add("visible");
+          spawnSparkles(giftSection);
+          scrollToElement(giftSection);
+        }, p1End);
+
+        // 3. Aparece el marco de la Frase 2 (giro 360°) y baja suavemente
+        const p2Start = p1End + 1300;
+        schedule(() => {
+          phrase2Card.classList.add("visible");
+          scrollToElement(phrase2Card);
+          const p2Duration = buildAnimatedText(phrase2El, PHRASE_2_TEXT, "spin", 40);
+
+          // 4. Firma "Atte: TU PAPÁ" al final con la misma animación 360° y ajuste de scroll
+          schedule(() => {
+            buildAnimatedText(phrase3El, PHRASE_3_TEXT, "spin", 65);
+            scrollToElement(phrase3El);
+          }, p2Duration + 950);
+        }, p2Start);
+      }, 250);
     }
 
     /* Abrir la tarjeta al hacer clic en Lisa */
@@ -662,7 +789,7 @@
         musicToggleBtn.textContent = "🔇 Música";
       });
 
-      schedule(runCardSequence, 400);
+      schedule(runCardSequence, 450);
     }
 
     openCardBtn.addEventListener("click", openCard);
@@ -673,7 +800,7 @@
       }
     });
 
-    /* Botón de música */
+    /* Control de música */
     musicToggleBtn.addEventListener("click", () => {
       if (bgMusic.paused) {
         bgMusic.play();
@@ -684,22 +811,19 @@
       }
     });
 
-    /* Botón de repetir */
-    replayBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      runCardSequence();
-    });
+    /* Repetir animación */
+    replayBtn.addEventListener("click", runCardSequence);
 
-    /* Lucecitas del marco navideño */
+    /* Lucecitas navideñas del marco del regalo */
     function createFrameLights() {
       const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#ffffff"];
       const positions = [
-        { top: "4px", left: "18%" }, { top: "4px", left: "34%" },
-        { top: "4px", left: "66%" }, { top: "4px", left: "82%" },
-        { bottom: "4px", left: "18%" }, { bottom: "4px", left: "38%" },
-        { bottom: "4px", left: "62%" }, { bottom: "4px", left: "82%" },
-        { top: "24%", left: "4px" }, { top: "50%", left: "4px" }, { top: "76%", left: "4px" },
-        { top: "24%", right: "4px" }, { top: "50%", right: "4px" }, { top: "76%", right: "4px" }
+        { top: "4px", left: "16%" }, { top: "4px", left: "32%" },
+        { top: "4px", left: "68%" }, { top: "4px", left: "84%" },
+        { bottom: "4px", left: "16%" }, { bottom: "4px", left: "38%" },
+        { bottom: "4px", left: "62%" }, { bottom: "4px", left: "84%" },
+        { top: "22%", left: "4px" }, { top: "50%", left: "4px" }, { top: "78%", left: "4px" },
+        { top: "22%", right: "4px" }, { top: "50%", right: "4px" }, { top: "78%", right: "4px" }
       ];
 
       positions.forEach((pos, idx) => {
@@ -708,7 +832,7 @@
         const color = colors[idx % colors.length];
         dot.style.background = color;
         dot.style.boxShadow = `0 0 10px ${color}`;
-        dot.style.animationDelay = (idx * 0.18) + "s";
+        dot.style.animationDelay = (idx * 0.16) + "s";
         Object.assign(dot.style, pos);
         giftFrame.appendChild(dot);
       });
@@ -723,7 +847,7 @@
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      flakes = Array.from({ length: 70 }, () => ({
+      flakes = Array.from({ length: 75 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
         r: Math.random() * 2.8 + 1,
